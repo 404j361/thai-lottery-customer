@@ -14,7 +14,7 @@ export function ContactChannels({ variant = "card", className }: ContactChannels
   const onDark = variant === "onDark"
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-3", className)}>
+    <div className={cn("flex flex-wrap items-center justify-center gap-2.5", className)}>
       {contactChannels.map((channel) => (
         <a
           key={channel.id}
@@ -24,11 +24,11 @@ export function ContactChannels({ variant = "card", className }: ContactChannels
           aria-label={t(channel.labelKey)}
           title={t(channel.labelKey)}
           className={cn(
-            "inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-90",
+            "inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-90",
             onDark ? "bg-white shadow-sm" : "bg-white shadow-sm ring-1 ring-border/70"
           )}
         >
-          <ContactChannelIcon id={channel.id} className="size-8" alt="" />
+          <ContactChannelIcon id={channel.id} className="size-4" alt="" />
         </a>
       ))}
     </div>

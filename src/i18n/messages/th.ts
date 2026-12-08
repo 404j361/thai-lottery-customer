@@ -160,6 +160,8 @@ export const th: MessageTree = {
     packStock: "แพ็ก ×{pack} · เหลือ {stock}",
     oneTicket: "1 ใบ",
     nTickets: "{count} ใบ",
+    stubOne: "ตั๋ว ×1",
+    stubMany: "ตั๋ว ×{count}",
     stockLeft: "เหลือ {stock}",
     noPrice: "ไม่มีราคา",
     buy: "ซื้อ",
@@ -372,6 +374,7 @@ export const th: MessageTree = {
     facebook: "Facebook",
     messenger: "Messenger",
     telegram: "Telegram",
+    tiktok: "TikTok",
     viber: "Viber",
   },
 

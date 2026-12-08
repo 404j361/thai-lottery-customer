@@ -808,3 +808,199 @@
     transform: none;
   }
 }
+
+/* Buy-flow e-ticket preview (ticket detail) */
+.ticket-offer-preview {
+  display: flex;
+  min-height: 12.5rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #fffdf8;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 12px 28px rgb(12 42 86 / 0.12),
+    0 2px 6px rgb(12 42 86 / 0.06);
+}
+
+.ticket-offer-preview-brand {
+  display: flex;
+  width: 6.75rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0.65rem;
+  background: linear-gradient(180deg, var(--wave-mid) 0%, var(--wave-to) 100%);
+  color: #fff;
+}
+
+.ticket-offer-preview-brand-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ticket-offer-preview-logo {
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 999px;
+  background: #fff;
+  object-fit: cover;
+}
+
+.ticket-offer-preview-brand-name {
+  max-width: 100%;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.95);
+  line-height: 1.25;
+}
+
+.ticket-offer-preview-price {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fcd34d;
+  line-height: 1.2;
+}
+
+.ticket-offer-preview-perforation {
+  display: flex;
+  width: 0.7rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background:
+    linear-gradient(90deg, var(--wave-to) 0 45%, transparent 45% 55%, #f6f0e4 55%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 6px,
+      rgb(12 42 86 / 0.2) 6px 7px
+    );
+}
+
+.ticket-offer-preview-hole {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--background, #e4ebf4);
+  box-shadow: inset 0 0 0 1px rgb(12 42 86 / 0.12);
+}
+
+.ticket-offer-preview-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1rem 1.05rem;
+}
+
+.ticket-offer-preview-digits {
+  display: flex;
+  gap: 0.3rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgb(201 162 39 / 0.35);
+  background: rgb(201 162 39 / 0.18);
+  padding: 0.55rem 0.35rem;
+}
+
+.ticket-offer-preview-digit {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ticket-offer-preview-digit-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--wave-to);
+}
+
+.ticket-offer-preview-digit-word {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgb(15 23 42 / 0.55);
+}
+
+.ticket-offer-preview-date {
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.ticket-offer-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ticket-offer-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: rgb(12 42 86 / 0.06);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.ticket-offer-preview-chip strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ticket-offer-preview-stub {
+  display: flex;
+  width: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: var(--wave-to);
+}
+
+.ticket-offer-preview-stub-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(226 236 250 / 0.95);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .ticket-offer-preview {
+    min-height: 13.5rem;
+  }
+
+  .ticket-offer-preview-brand {
+    width: 7.5rem;
+  }
+
+  .ticket-offer-preview-digit-num {
+    font-size: 1.55rem;
+  }
+
+  .ticket-offer-preview-date {
+    font-size: 1.65rem;
+  }
+}

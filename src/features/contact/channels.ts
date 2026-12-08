@@ -1,4 +1,4 @@
-export type ContactChannelId = "facebook" | "messenger" | "telegram" | "viber"
+export type ContactChannelId = "facebook" | "messenger" | "telegram" | "tiktok" | "viber"
 
 export type ContactChannel = {
   id: ContactChannelId
@@ -7,30 +7,44 @@ export type ContactChannel = {
   iconSrc: string
 }
 
-/** Demo URLs — override with VITE_CONTACT_* env vars for production. */
+export const CONTACT_ICONS: Record<ContactChannelId, string> = {
+  facebook: "/contact/facebook.svg",
+  messenger: "/contact/messenger.svg",
+  telegram: "/contact/telegram.svg",
+  tiktok: "/contact/tiktok.svg",
+  viber: "/contact/viber.svg",
+}
+
+function channel(
+  id: ContactChannelId,
+  href: string | undefined
+): ContactChannel | null {
+  const trimmed = href?.trim()
+  if (!trimmed) return null
+  return {
+    id,
+    labelKey: `contact.${id}`,
+    href: trimmed,
+    iconSrc: CONTACT_ICONS[id],
+  }
+}
+
+/** Empty VITE_CONTACT_* values hide that channel (e.g. no Viber yet). */
 export const contactChannels: ContactChannel[] = [
-  {
-    id: "facebook",
-    labelKey: "contact.facebook",
-    href: import.meta.env.VITE_CONTACT_FACEBOOK || "https://www.facebook.com/",
-    iconSrc: "/contact/facebook.svg",
-  },
-  {
-    id: "messenger",
-    labelKey: "contact.messenger",
-    href: import.meta.env.VITE_CONTACT_MESSENGER || "https://www.messenger.com/",
-    iconSrc: "/contact/messenger.svg",
-  },
-  {
-    id: "telegram",
-    labelKey: "contact.telegram",
-    href: import.meta.env.VITE_CONTACT_TELEGRAM || "https://t.me/",
-    iconSrc: "/contact/telegram.svg",
-  },
-  {
-    id: "viber",
-    labelKey: "contact.viber",
-    href: import.meta.env.VITE_CONTACT_VIBER || "https://www.viber.com/",
-    iconSrc: "/contact/viber.svg",
-  },
-]
+  channel("facebook", import.meta.env.VITE_CONTACT_FACEBOOK),
+  channel("messenger", import.meta.env.VITE_CONTACT_MESSENGER),
+  channel("telegram", import.meta.env.VITE_CONTACT_TELEGRAM),
+  channel("tiktok", import.meta.env.VITE_CONTACT_TIKTOK),
+].filter((item): item is ContactChannel => item != null)
+
+/** Left → up quarter-circle for the contact FAB fan. */
+export function contactFanPositions(count: number, radius?: number) {
+  if (count <= 0) return [] as { x: number; y: number }[]
+  // Compact arc (icons only — no under-labels on the FAB fan).
+  const r = radius ?? (count >= 4 ? 108 : count === 3 ? 96 : 84)
+  return Array.from({ length: count }, (_, i) => {
+    const t = count === 1 ? 0.5 : i / (count - 1)
+    const angle = Math.PI - (Math.PI / 2) * t
+    return { x: Math.cos(angle) * r, y: -Math.sin(angle) * r }
+  })
+}

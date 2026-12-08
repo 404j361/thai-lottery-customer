@@ -8,9 +8,10 @@ import {
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { customerApi } from "@/features/customer/api"
+import { TicketOfferPreview } from "@/features/customer/ticket-offer-preview"
 import { useI18n } from "@/features/preferences/i18n-provider"
 import { ApiError, getApiErrorMessage } from "@/lib/api"
-import { formatDay, formatMoney } from "@/lib/format"
+import { formatMoney } from "@/lib/format"
 import type { TicketOffer, TicketPurchase, UserBalance } from "@/lib/types"
 import { Link, useNavigate } from "@tanstack/react-router"
 import { ArrowLeft, Minus, PartyPopper, Plus } from "lucide-react"
@@ -32,7 +33,7 @@ const CONFETTI = [
 ] as const
 
 export function TicketDetailPage({ ticketId }: { ticketId: string }) {
-  const { t, dateLocale } = useI18n()
+  const { t } = useI18n()
   const navigate = useNavigate()
   const [ticket, setTicket] = useState<TicketOffer | null>(null)
   const [balances, setBalances] = useState<UserBalance[]>([])
@@ -156,27 +157,17 @@ export function TicketDetailPage({ ticketId }: { ticketId: string }) {
         <p className="py-16 text-center text-sm text-muted-foreground">{t("loading")}</p>
       ) : ticket ? (
         <>
-          <section className="rounded-[1.7rem] border border-border/80 bg-card/95 p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">{t("tickets.number")}</p>
-            <p className="mt-2 font-heading text-4xl font-semibold tracking-[0.22em]">{ticket.number}</p>
-            <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-2xl bg-muted/50 px-3 py-3">
-                <dt className="text-xs text-muted-foreground">{t("tickets.packSize")}</dt>
-                <dd className="mt-1 font-semibold">{ticket.packSize}</dd>
-              </div>
-              <div className="rounded-2xl bg-muted/50 px-3 py-3">
-                <dt className="text-xs text-muted-foreground">{t("tickets.stock")}</dt>
-                <dd className="mt-1 font-semibold">{ticket.quantity}</dd>
-              </div>
-              <div className="col-span-2 rounded-2xl bg-muted/50 px-3 py-3">
-                <dt className="text-xs text-muted-foreground">{t("tickets.draw")}</dt>
-                <dd className="mt-1 font-semibold">
-                  {ticket.draw?.name ?? "—"}
-                  {ticket.draw?.drawDate ? ` · ${formatDay(ticket.draw.drawDate, dateLocale)}` : ""}
-                </dd>
-              </div>
-            </dl>
-          </section>
+          <TicketOfferPreview
+            ticket={ticket}
+            showStock
+            priceLabel={
+              selectedPrice
+                ? formatMoney(selectedPrice.price, selectedPrice.currency)
+                : ticket.prices[0]
+                  ? formatMoney(ticket.prices[0].price, ticket.prices[0].currency)
+                  : undefined
+            }
+          />
 
           <section className="space-y-3 rounded-[1.6rem] border border-border/80 bg-card/95 p-4 shadow-sm">
             <div>

@@ -158,6 +158,9 @@ export const en = {
     packStock: "Pack ×{pack} · {stock} left",
     oneTicket: "1 ticket",
     nTickets: "{count} tickets",
+    /** Short label for vertical ticket stubs / buy preview. */
+    stubOne: "1× TICKET",
+    stubMany: "{count}× TICKETS",
     stockLeft: "{stock} left",
     noPrice: "No price",
     buy: "Buy",
@@ -370,6 +373,7 @@ export const en = {
     facebook: "Facebook",
     messenger: "Messenger",
     telegram: "Telegram",
+    tiktok: "TikTok",
     viber: "Viber",
   },
 

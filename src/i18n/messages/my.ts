@@ -160,6 +160,8 @@ export const my: MessageTree = {
     packStock: "လက်မှတ် ×{pack} · {stock} ကျန်",
     oneTicket: "လက်မှတ် ၁ စောင်",
     nTickets: "လက်မှတ် {count} စောင်",
+    stubOne: "လက်မှတ် ×၁",
+    stubMany: "လက်မှတ် ×{count}",
     stockLeft: "{stock} ကျန်",
     noPrice: "ဈေးမရှိ",
     buy: "ဝယ်ရန်",
@@ -372,6 +374,7 @@ export const my: MessageTree = {
     facebook: "Facebook",
     messenger: "Messenger",
     telegram: "Telegram",
+    tiktok: "TikTok",
     viber: "Viber",
   },
 

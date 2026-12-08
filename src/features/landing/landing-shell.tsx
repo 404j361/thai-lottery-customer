@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/select"
 import { getSession } from "@/features/auth/session"
 import { ContactChannels } from "@/features/contact/contact-channels"
-import { ContactFab } from "@/features/contact/contact-fab"
 import { useBrand } from "@/features/preferences/brand-provider"
 import { brandPalettes, isBrandPalette, type BrandPalette } from "@/features/preferences/brand-themes"
 import { useI18n } from "@/features/preferences/i18n-provider"
@@ -181,8 +180,6 @@ export function LandingShell({ children }: { children: ReactNode }) {
       </header>
 
       <div className="flex flex-1 flex-col">{children}</div>
-
-      <ContactFab />
 
       <footer className="landing-chrome-solid border-t border-white/10 text-white/75">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 lg:px-8">

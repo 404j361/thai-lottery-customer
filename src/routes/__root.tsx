@@ -46,6 +46,11 @@ export const Route = createRootRoute({
         href: "/manifest.json",
       },
     ],
+    scripts: [
+      {
+        src: "https://telegram.org/js/telegram-web-app.js",
+      },
+    ],
   }),
   notFoundComponent: NotFoundPage,
   shellComponent: RootDocument,
