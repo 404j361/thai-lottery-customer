@@ -38,32 +38,32 @@ export function LandingHomePage() {
     <LandingShell>
       <section className="landing-hero relative overflow-hidden">
         <div className="absolute inset-0 landing-hero-bg" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-24">
           <div className="landing-hero-copy max-w-xl">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <img
                 src="/brand/pyit-tine-htaung.png"
                 alt=""
-                className="h-16 w-16 rounded-full sm:h-20 sm:w-20"
+                className="h-14 w-14 shrink-0 rounded-full sm:h-20 sm:w-20"
               />
-              <p className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <p className="font-heading text-2xl font-semibold text-white sm:text-4xl lg:text-5xl">
                 {t("appName")}
               </p>
             </div>
-            <h1 className="mt-6 font-heading text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-5 font-heading text-xl font-medium leading-[1.55] text-white sm:mt-6 sm:text-3xl sm:leading-snug">
               {t("landing.headline")}
             </h1>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-white/85">{t("landing.subhead")}</p>
+            <p className="mt-3 max-w-md text-base leading-[1.7] text-white/85">{t("landing.subhead")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/buy"
-                className="inline-flex h-12 items-center rounded-xl bg-amber-400 px-6 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-900/20 transition hover:bg-amber-300"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-5 py-2.5 text-sm font-semibold leading-snug text-slate-900 shadow-lg shadow-amber-900/20 transition hover:bg-amber-300 sm:px-6"
               >
                 {t("landing.navBuy")}
               </Link>
               <Link
                 to="/draw-results"
-                className="inline-flex h-12 items-center rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold leading-snug text-white backdrop-blur transition hover:bg-white/15 sm:px-6"
               >
                 {t("landing.ctaResults")}
               </Link>

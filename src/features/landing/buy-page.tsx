@@ -117,14 +117,14 @@ export function LandingBuyPage() {
             {signedIn ? (
               <Link
                 to="/tickets"
-                className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold leading-snug text-white transition hover:bg-primary/90"
               >
                 {t("landing.ticketsViewAll")}
               </Link>
             ) : (
               <Link
                 to="/login"
-                className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold leading-snug text-white transition hover:bg-primary/90"
               >
                 {t("landing.ticketsSignInToBuy")}
               </Link>

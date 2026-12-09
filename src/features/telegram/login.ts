@@ -26,8 +26,11 @@ export async function loginWithTelegramInitData(): Promise<TelegramLoginResult> 
   try {
     webApp.ready()
     webApp.expand()
+    // Match brand chrome so Telegram's top bar doesn't clash with the red shell.
+    webApp.setHeaderColor?.("#6b1d1d")
+    webApp.setBackgroundColor?.("#6b1d1d")
   } catch {
-    // Older clients may lack expand(); ready() is enough to proceed.
+    // Older clients may lack expand/theme helpers; ready() is enough to proceed.
   }
 
   if (getSession()?.accessToken) {

@@ -178,7 +178,7 @@ export function LandingCheckPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-white transition hover:bg-primary/90 disabled:opacity-60"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold leading-snug text-white transition hover:bg-primary/90 disabled:opacity-60"
               >
                 <Search className="size-4" aria-hidden />
                 {t("landing.checkAction")}
