@@ -1,26 +1,25 @@
-import { loginWithTelegramInitData } from "@/features/telegram/login"
-import { useNavigate, useRouterState } from "@tanstack/react-router"
-import { useEffect, useRef } from "react"
+import { waitForTelegramWebApp } from "@/features/telegram/wait-for-webapp"
+import { useEffect } from "react"
 
 /**
- * Client-only: when opened as a Telegram Mini App, auto-login via initData.
+ * Client-only: when opened inside Telegram, prepare the WebView (expand, theme colors).
+ * Does NOT sign anyone in — users choose "Continue with Telegram" on the login page.
  */
 export function TelegramAuthBootstrap() {
-  const navigate = useNavigate()
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const ran = useRef(false)
-
   useEffect(() => {
-    if (ran.current) return
-    ran.current = true
-
     void (async () => {
-      const result = await loginWithTelegramInitData()
-      if (result.status !== "ok") return
-      if (pathname === result.next) return
-      await navigate({ to: result.next, replace: true })
+      const webApp = await waitForTelegramWebApp(1500)
+      if (!webApp) return
+      try {
+        webApp.ready()
+        webApp.expand()
+        webApp.setHeaderColor?.("#6b1d1d")
+        webApp.setBackgroundColor?.("#6b1d1d")
+      } catch {
+        // Older Telegram clients may lack some helpers.
+      }
     })()
-  }, [navigate, pathname])
+  }, [])
 
   return null
 }

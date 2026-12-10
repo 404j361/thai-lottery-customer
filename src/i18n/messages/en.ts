@@ -46,6 +46,8 @@ export const en = {
     welcomeBack: "Welcome back",
     loginHint: "Use Google or your email. We will send a one-time code to finish signing in.",
     continueGoogle: "Continue with Google",
+    continueTelegram: "Continue with Telegram",
+    telegramUnavailable: "Telegram sign-in is not available right now.",
     orEmail: "or email",
     email: "Email",
     password: "Password",

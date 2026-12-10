@@ -48,6 +48,8 @@ export const my: MessageTree = {
     welcomeBack: "ပြန်လည်ကြိုဆိုပါတယ်",
     loginHint: "Google သို့မဟုတ် အီးမေးလ်ဖြင့် ဆက်လုပ်ပါ။ ဝင်ရောက်မှု ပြီးစီးရန် ကုဒ်တစ်ခု ပို့ပေးပါမည်။",
     continueGoogle: "Google ဖြင့် ဆက်ရန်",
+    continueTelegram: "Telegram ဖြင့် ဆက်ရန်",
+    telegramUnavailable: "Telegram ဖြင့် ဝင်ရောက်ခြင်းကို ယခု မရနိုင်သေးပါ။",
     orEmail: "သို့မဟုတ် အီးမေးလ်",
     email: "အီးမေးလ်",
     password: "စကားဝှက်",

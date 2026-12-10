@@ -2,8 +2,10 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { AuthShell } from "@/features/auth/auth-shell"
 import { useI18n } from "@/features/preferences/i18n-provider"
+import { loginWithTelegramInitData } from "@/features/telegram/login"
+import { telegramMiniAppUrl } from "@/features/telegram/webapp"
 import { apiUrl } from "@/lib/api"
-import { Link } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
 import { LoaderCircle } from "lucide-react"
 import { useState } from "react"
 import { useLogin } from "./use-login"
@@ -11,12 +13,42 @@ import { useLogin } from "./use-login"
 export function LoginPage() {
   const { login, pending, error } = useLogin()
   const { t } = useI18n()
+  const navigate = useNavigate()
   const [googlePending, setGooglePending] = useState(false)
+  const [telegramPending, setTelegramPending] = useState(false)
+  const [telegramError, setTelegramError] = useState<string | null>(null)
 
   function startGoogleLogin() {
     setGooglePending(true)
     window.location.assign(apiUrl("/api/v1/auth/google?app=shop"))
   }
+
+  async function startTelegramLogin() {
+    setTelegramError(null)
+    setTelegramPending(true)
+    try {
+      const result = await loginWithTelegramInitData()
+      if (result.status === "ok") {
+        await navigate({ to: result.next, replace: true })
+        return
+      }
+      if (result.status === "error") {
+        setTelegramError(result.message)
+        return
+      }
+      // Regular browser: hand off to the Telegram bot Mini App.
+      const botUrl = telegramMiniAppUrl()
+      if (!botUrl) {
+        setTelegramError(t("auth.telegramUnavailable"))
+        return
+      }
+      window.location.assign(botUrl)
+    } finally {
+      setTelegramPending(false)
+    }
+  }
+
+  const busy = pending || googlePending || telegramPending
 
   return (
     <AuthShell
@@ -38,12 +70,31 @@ export function LoginPage() {
         type="button"
         variant="outline"
         className="h-12 w-full rounded-xl text-sm font-medium tracking-normal normal-case"
-        disabled={pending || googlePending}
+        disabled={busy}
         onClick={startGoogleLogin}
       >
         {googlePending ? <LoaderCircle className="animate-spin" /> : <GoogleMark />}
         {t("auth.continueGoogle")}
       </Button>
+
+      <Button
+        type="button"
+        variant="outline"
+        className="mt-3 h-12 w-full rounded-xl text-sm font-medium tracking-normal normal-case"
+        disabled={busy}
+        onClick={() => void startTelegramLogin()}
+      >
+        {telegramPending ? <LoaderCircle className="animate-spin" /> : <TelegramMark />}
+        {t("auth.continueTelegram")}
+      </Button>
+      {telegramError ? (
+        <p
+          role="alert"
+          className="mt-3 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+        >
+          {telegramError}
+        </p>
+      ) : null}
 
       <div className="my-5 flex items-center gap-3 text-xs text-slate-500">
         <span className="h-px flex-1 bg-slate-200" />
@@ -106,6 +157,18 @@ export function LoginPage() {
         </Button>
       </form>
     </AuthShell>
+  )
+}
+
+function TelegramMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#229ED9" />
+      <path
+        fill="#fff"
+        d="M5.43 11.87c3.5-1.52 5.83-2.53 7-3.01 3.33-1.39 4.02-1.63 4.47-1.64.1 0 .32.02.46.14.12.1.15.23.17.33.02.1.04.31.02.48-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.69-1.66-1.12-2.69-1.8-1.19-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.8 1.14-5.08 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.86-.44-.75-.24-1.35-.37-1.3-.78.03-.21.32-.43.89-.66Z"
+      />
+    </svg>
   )
 }
 

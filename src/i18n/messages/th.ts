@@ -48,6 +48,8 @@ export const th: MessageTree = {
     welcomeBack: "ยินดีต้อนรับกลับ",
     loginHint: "ใช้ Google หรืออีเมล เราจะส่งรหัสครั้งเดียวเพื่อเข้าสู่ระบบให้เสร็จ",
     continueGoogle: "ดำเนินการต่อด้วย Google",
+    continueTelegram: "ดำเนินการต่อด้วย Telegram",
+    telegramUnavailable: "ขณะนี้ยังไม่สามารถเข้าสู่ระบบด้วย Telegram ได้",
     orEmail: "หรือใช้อีเมล",
     email: "อีเมล",
     password: "รหัสผ่าน",
