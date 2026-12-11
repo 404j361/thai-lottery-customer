@@ -61,12 +61,19 @@ export const TELEGRAM_BOT_USERNAME = String(
   .trim()
   .replace(/^@/, "")
 
-export const TELEGRAM_MINI_APP_SHORT_NAME =
-  normalizeMiniAppShortName(
-    String(import.meta.env.VITE_TELEGRAM_MINI_APP_SHORT_NAME ?? "PyitTineHtaung"),
-  ) || "PyitTineHtaung"
+/** Empty = Main Mini App (`?startapp`). Set only if you created /newapp in BotFather. */
+export const TELEGRAM_MINI_APP_SHORT_NAME = normalizeMiniAppShortName(
+  String(import.meta.env.VITE_TELEGRAM_MINI_APP_SHORT_NAME ?? ""),
+)
 
 export function telegramMiniAppUrl(): string | null {
-  if (!TELEGRAM_BOT_USERNAME || !TELEGRAM_MINI_APP_SHORT_NAME) return null
+  if (!TELEGRAM_BOT_USERNAME) return null
+  // Main Mini App (configured under Bot Settings, no /myapps entry):
+  //   https://t.me/botusername?startapp
+  // Direct Link Mini App (created with BotFather /newapp):
+  //   https://t.me/botusername/short_name
+  if (!TELEGRAM_MINI_APP_SHORT_NAME) {
+    return `https://t.me/${TELEGRAM_BOT_USERNAME}?startapp`
+  }
   return `https://t.me/${TELEGRAM_BOT_USERNAME}/${TELEGRAM_MINI_APP_SHORT_NAME}`
 }
