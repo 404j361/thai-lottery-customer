@@ -1,3 +1,4 @@
+import { AgentCodeGate } from "@/features/agents/agent-code-gate"
 import { ContactFab } from "@/features/contact/contact-fab"
 import { useI18n } from "@/features/preferences/i18n-provider"
 import { Link, Outlet, useRouterState } from "@tanstack/react-router"
@@ -25,7 +26,7 @@ export function CustomerShell() {
   const ticketsActive = pathname === "/tickets" || pathname.startsWith("/tickets/")
 
   function isActive(to: NavItem["to"]) {
-    return pathname === to || pathname.startsWith(`${to}/`) || (to === "/account" && pathname === "/bank")
+    return pathname === to || pathname.startsWith(`${to}/`) || (to === "/account" && (pathname === "/bank" || pathname === "/agents"))
   }
 
   return (
@@ -33,6 +34,8 @@ export function CustomerShell() {
       <main className="flex-1 px-4 pt-5 pb-32">
         <Outlet />
       </main>
+
+      <AgentCodeGate />
 
       <ContactFab offsetClassName="bottom-[calc(5.75rem+env(safe-area-inset-bottom))]" />
 

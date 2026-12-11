@@ -19,6 +19,7 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VerifyOtpRouteImport } from './routes/verify-otp'
 import { Route as AppAccountRouteImport } from './routes/_app/account'
+import { Route as AppAgentsRouteImport } from './routes/_app/agents'
 import { Route as AppBankRouteImport } from './routes/_app/bank'
 import { Route as AppDepositRouteImport } from './routes/_app/deposit'
 import { Route as AppHistoryRouteImport } from './routes/_app/history'
@@ -77,6 +78,11 @@ const VerifyOtpRoute = VerifyOtpRouteImport.update({
 const AppAccountRoute = AppAccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgentsRoute = AppAgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
   getParentRoute: () => AppRoute,
 } as any)
 const AppBankRoute = AppBankRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/verify-otp': typeof VerifyOtpRoute
   '/account': typeof AppAccountRoute
+  '/agents': typeof AppAgentsRoute
   '/bank': typeof AppBankRoute
   '/deposit': typeof AppDepositRoute
   '/history': typeof AppHistoryRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/verify-otp': typeof VerifyOtpRoute
   '/account': typeof AppAccountRoute
+  '/agents': typeof AppAgentsRoute
   '/bank': typeof AppBankRoute
   '/deposit': typeof AppDepositRoute
   '/history': typeof AppHistoryRoute
@@ -184,6 +192,7 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/verify-otp': typeof VerifyOtpRoute
   '/_app/account': typeof AppAccountRoute
+  '/_app/agents': typeof AppAgentsRoute
   '/_app/bank': typeof AppBankRoute
   '/_app/deposit': typeof AppDepositRoute
   '/_app/history': typeof AppHistoryRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/verify-otp'
     | '/account'
+    | '/agents'
     | '/bank'
     | '/deposit'
     | '/history'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/verify-otp'
     | '/account'
+    | '/agents'
     | '/bank'
     | '/deposit'
     | '/history'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/verify-otp'
     | '/_app/account'
+    | '/_app/agents'
     | '/_app/bank'
     | '/_app/deposit'
     | '/_app/history'
@@ -348,6 +360,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAccountRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/agents': {
+      id: '/_app/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AppAgentsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/bank': {
       id: '/_app/bank'
       path: '/bank'
@@ -423,6 +442,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAccountRoute: typeof AppAccountRoute
+  AppAgentsRoute: typeof AppAgentsRoute
   AppBankRoute: typeof AppBankRoute
   AppDepositRoute: typeof AppDepositRoute
   AppHistoryRoute: typeof AppHistoryRoute
@@ -435,6 +455,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAccountRoute: AppAccountRoute,
+  AppAgentsRoute: AppAgentsRoute,
   AppBankRoute: AppBankRoute,
   AppDepositRoute: AppDepositRoute,
   AppHistoryRoute: AppHistoryRoute,

@@ -72,6 +72,20 @@ export function RegisterPage() {
           </label>
         </div>
         <label className="grid gap-2 text-sm font-medium text-slate-800">
+          {t("auth.agentCode")}
+          <Input
+            name="agentCode"
+            autoComplete="off"
+            autoCapitalize="characters"
+            placeholder={t("auth.agentCodePlaceholder")}
+            required
+            disabled={pending}
+            className="rounded-xl uppercase placeholder:normal-case"
+            maxLength={32}
+          />
+          <span className="text-xs font-normal text-slate-500">{t("auth.agentCodeHint")}</span>
+        </label>
+        <label className="grid gap-2 text-sm font-medium text-slate-800">
           {t("auth.password")}
           <Input
             type="password"

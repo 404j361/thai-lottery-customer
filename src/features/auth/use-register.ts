@@ -22,6 +22,7 @@ export function useRegister() {
     const confirm = String(form.get("confirm") ?? "")
     const firstName = String(form.get("firstName") ?? "").trim()
     const lastName = String(form.get("lastName") ?? "").trim()
+    const agentCode = String(form.get("agentCode") ?? "").trim()
 
     if (!email || !password) {
       setError(t("auth.enterEmailPassword"))
@@ -29,6 +30,10 @@ export function useRegister() {
     }
     if (!firstName || !lastName) {
       setError(t("auth.enterNames"))
+      return
+    }
+    if (!agentCode) {
+      setError(t("auth.enterAgentCode"))
       return
     }
     if (password.length < 8) {
@@ -45,7 +50,7 @@ export function useRegister() {
     try {
       const challenge = await apiRequest<OtpChallengeResponse>("/api/v1/auth/register", {
         method: "POST",
-        body: JSON.stringify({ email, password, firstName, lastName }),
+        body: JSON.stringify({ email, password, firstName, lastName, agentCode }),
       })
       if (!challenge.otpToken) throw new Error(t("auth.otpMissingToken"))
       const payload: OtpChallenge = {

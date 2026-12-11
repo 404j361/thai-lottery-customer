@@ -1,5 +1,6 @@
 import { apiRequest } from "@/lib/api"
 import type {
+  Agent,
   DepositBank,
   Draw,
   DrawStatus,
@@ -32,6 +33,9 @@ export const customerApi = {
   profile: () => apiRequest<UserProfile>("/api/v1/users/profile"),
   updateProfile: (body: UpdateProfileBody) =>
     apiRequest<UserProfile>("/api/v1/users/profile", { method: "PATCH", body: JSON.stringify(body) }),
+  agents: () => apiRequest<Agent[]>("/api/v1/agents"),
+  setAgent: (agentCode: string) =>
+    apiRequest<UserProfile>("/api/v1/users/agent", { method: "PUT", body: JSON.stringify({ agentCode }) }),
   getBank: () => apiRequest<UserBank | null>("/api/v1/users/bank"),
   createBank: (body: { bankName: string; accountName: string; accountNumber: string }) =>
     apiRequest<UserBank>("/api/v1/users/bank", { method: "POST", body: JSON.stringify(body) }),

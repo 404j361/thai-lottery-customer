@@ -7,7 +7,7 @@ import { useI18n } from "@/features/preferences/i18n-provider"
 import { apiUrl, getApiErrorMessage } from "@/lib/api"
 import type { UserProfile } from "@/lib/types"
 import { Link, useNavigate } from "@tanstack/react-router"
-import { Building2, ChevronRight, LogOut, Settings2, UserRound } from "lucide-react"
+import { Building2, ChevronRight, LogOut, Settings2, UserRound, Users } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
 export function AccountPage() {
@@ -94,6 +94,21 @@ export function AccountPage() {
               {profile?.bank
                 ? `${profile.bank.bankName} · ${profile.bank.accountNumber}`
                 : t("account.addBankHint")}
+            </p>
+          </div>
+          <ChevronRight className="size-4 text-muted-foreground" />
+        </Link>
+        <Link
+          to="/agents"
+          className="flex items-center gap-3 border-t border-border/60 px-4 py-4 transition-colors hover:bg-muted/50"
+        >
+          <span className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Users className="size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">{t("agents.title")}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {profile?.agent ? `${profile.agent.name} · ${profile.agent.code}` : t("agents.noAgent")}
             </p>
           </div>
           <ChevronRight className="size-4 text-muted-foreground" />

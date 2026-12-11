@@ -79,6 +79,19 @@ export type UserProfile = {
   bank: UserBank | null
   /** Present on current API; treat as optional for older responses. */
   preferences?: UserPreferences
+  /** `null` when no agent is linked yet; `undefined` on older APIs. */
+  agent?: Agent | null
+}
+
+export type Agent = {
+  id: string
+  code: string
+  name: string
+  phone: string | null
+  telegram: string | null
+  facebook: string | null
+  note: string | null
+  imageUrl: string | null
 }
 
 export type UpdateProfileBody = {
