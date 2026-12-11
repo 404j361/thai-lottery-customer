@@ -46,15 +46,27 @@ export function isTelegramMiniApp(): boolean {
   return Boolean(getTelegramWebApp())
 }
 
+/** BotFather Mini App short_name: 3–30 chars, letters/digits/_ only. */
+export function normalizeMiniAppShortName(value: string): string {
+  return value
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/\s+/g, "")
+    .replace(/[^a-zA-Z0-9_]/g, "")
+}
+
 export const TELEGRAM_BOT_USERNAME = String(
   import.meta.env.VITE_TELEGRAM_BOT_USERNAME ?? "",
-).replace(/^@/, "")
-
-export const TELEGRAM_MINI_APP_SHORT_NAME = String(
-  import.meta.env.VITE_TELEGRAM_MINI_APP_SHORT_NAME ?? "PyitTineHtaung",
 )
+  .trim()
+  .replace(/^@/, "")
+
+export const TELEGRAM_MINI_APP_SHORT_NAME =
+  normalizeMiniAppShortName(
+    String(import.meta.env.VITE_TELEGRAM_MINI_APP_SHORT_NAME ?? "PyitTineHtaung"),
+  ) || "PyitTineHtaung"
 
 export function telegramMiniAppUrl(): string | null {
-  if (!TELEGRAM_BOT_USERNAME) return null
+  if (!TELEGRAM_BOT_USERNAME || !TELEGRAM_MINI_APP_SHORT_NAME) return null
   return `https://t.me/${TELEGRAM_BOT_USERNAME}/${TELEGRAM_MINI_APP_SHORT_NAME}`
 }
